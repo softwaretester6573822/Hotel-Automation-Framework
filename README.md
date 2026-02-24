@@ -291,3 +291,92 @@ For the full written test plan, including detailed rationale and scenario breakd
 
 - **Test Plan – Hotel Automation Framework**  
 TBC
+
+
+
+
+
+-------
+
+
+
+# Hotel Automation Framework
+
+This repository contains a C#/.NET automation framework for the public **“Automation in Testing”** demo hotel application and its separate REST API:
+
+- UI: https://automationintesting.online/
+- API: https://automationintesting.online
+
+The framework is designed as a **portfolio artefact** to demonstrate:
+
+- Professional automation design in **C# / .NET**
+- UI automation using **Selenium WebDriver** and **Playwright**
+- API automation using **HttpClient** and typed DTOs
+- Clean separation of concerns and environment-agnostic configuration
+
+It implements the scenarios and design decisions described in this test plan:
+
+- Test Plan – Hotel Automation Framework  
+  https://instanda.atlassian.net/wiki/spaces/~71202027b65ef8c0884466a50224373b04a0f3/pages/4281794695/Test+Plan+Hotel+Automation+Framework
+
+> Note: The Automation in Testing **UI and API do not currently share data**. The UI and API suites are therefore deliberately designed and executed as **independent** test suites.
+
+---
+
+## Features
+
+- **UI Automation (Selenium WebDriver)**
+  - Guest flows (e.g. contact form, booking)
+  - Admin flows (e.g. login, basic room management)
+  - Page Object Model (POM) for maintainability
+
+- **UI Automation (Playwright)**
+  - A representative subset of key guest/admin journeys
+  - Modern async API with Playwright’s built-in waiting
+  - Mirrors selected Selenium flows for comparison
+
+- **API Automation (HttpClient)**
+  - Bookings, messages, rooms, and authentication endpoints
+  - Typed DTOs and a reusable `ApiClient` wrapper
+  - Positive (happy path) and negative (validation/error) scenarios
+
+- **Shared Core**
+  - Centralised, environment-agnostic configuration
+  - Shared models (DTOs) and HTTP client utilities
+  - Reusable helpers for WebDriver management and logging
+
+---
+
+## Tech Stack
+
+- **Language / Runtime**
+  - C#, .NET (e.g. .NET 6 or .NET 8)
+
+- **Testing Framework**
+  - NUnit (or xUnit – configurable)
+
+- **UI Automation**
+  - Selenium WebDriver
+  - Microsoft Playwright for .NET
+
+- **API Automation**
+  - `HttpClient`
+  - `System.Text.Json` / `Newtonsoft.Json` for serialisation
+
+- **Other**
+  - `FluentAssertions` (optional, for readable assertions)
+  - `Serilog` (optional, for logging and troubleshooting)
+
+---
+
+## Project Structure
+
+```text
+HotelAutomationFramework.sln
+src/
+  Hotel.Core/
+  Hotel.UI.SeleniumTests/
+  Hotel.UI.PlaywrightTests/
+  Hotel.ApiTests/
+testsettings.json        (or per-project copies)
+README.md                (this file)
